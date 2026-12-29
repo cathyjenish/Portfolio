@@ -176,3 +176,150 @@
     });
   }
 })();
+
+// ---------- Walkthrough layer ----------
+(function () {
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+
+  // Scroll progress (top bar and step rail)
+  var bar = document.querySelector(".scroll-progress");
+  var railList = document.querySelector(".rail ol");
+  var journey = document.querySelector(".journey");
+  var journeyItems = journey ? journey.querySelectorAll(".journey-item") : [];
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var max = root.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (bar) bar.style.setProperty("--progress", p.toFixed(4));
+      if (railList) railList.style.setProperty("--progress", p.toFixed(4));
+      if (journey) {
+        var r = journey.getBoundingClientRect();
+        var line = window.innerHeight * 0.6;
+        var fill = Math.min(1, Math.max(0, (line - r.top) / r.height));
+        journey.style.setProperty("--fill", fill.toFixed(4));
+        journeyItems.forEach(function (item) {
+          var dot = item.querySelector(".journey-dot").getBoundingClientRect();
+          item.classList.toggle("lit", dot.top + dot.height / 2 < line);
+        });
+      }
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  // Step rail: highlight the step in view, mark earlier ones done
+  var railLinks = Array.prototype.slice.call(document.querySelectorAll(".rail a[data-step]"));
+  if (railLinks.length && "IntersectionObserver" in window) {
+    var order = railLinks.map(function (a) { return a.getAttribute("data-step"); });
+    var stepObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var idx = order.indexOf(entry.target.id);
+        railLinks.forEach(function (a, i) {
+          a.classList.toggle("active", i === idx);
+          a.classList.toggle("done", i < idx);
+          if (i === idx) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    order.forEach(function (id) { var el = document.getElementById(id); if (el) stepObs.observe(el); });
+  }
+
+  // Rotating role text with a typing effect
+  var word = document.querySelector(".rotator-word");
+  if (word && !reduceMotion) {
+    var words = ["full-stack web apps", "Flutter mobile apps", "admin panels", "REST APIs", "products people use"];
+    var w = 0, c = words[0].length, deleting = true;
+    var type = function () {
+      var current = words[w];
+      if (deleting) {
+        c--;
+        if (c <= 0) { deleting = false; w = (w + 1) % words.length; current = words[w]; }
+      } else {
+        c++;
+      }
+      word.textContent = words[w].slice(0, Math.max(0, c));
+      var delay = deleting ? 45 : 85;
+      if (!deleting && c >= words[w].length) { deleting = true; delay = 1800; }
+      setTimeout(type, delay);
+    };
+    setTimeout(type, 2200);
+  }
+
+  // Count up the hero numbers when they come into view
+  var counters = document.querySelectorAll("[data-count]");
+  if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
+    var countObs = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(entry.target);
+        var el = entry.target;
+        var target = parseFloat(el.getAttribute("data-count"));
+        var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+        var suffix = el.getAttribute("data-suffix") || "";
+        var start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          var t = Math.min(1, (ts - start) / 1400);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = (target * eased).toFixed(decimals) + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { countObs.observe(el); });
+  }
+
+  // Auto-playing screenshot slideshows inside the browser frames
+  var SLIDE_MS = 4500;
+  document.querySelectorAll("[data-slideshow]").forEach(function (frame) {
+    var slides = frame.querySelectorAll(".browser-screen img");
+    var dots = frame.querySelectorAll(".browser-dots span");
+    if (slides.length < 2) return;
+    frame.style.setProperty("--slide-ms", SLIDE_MS + "ms");
+    var i = 0, timer = null, visible = false;
+    function show(n) {
+      slides[i].classList.remove("is-active");
+      if (dots[i]) dots[i].classList.remove("is-active");
+      i = n % slides.length;
+      // restart the zoom animation on the new slide
+      void slides[i].offsetWidth;
+      slides[i].classList.add("is-active");
+      if (dots[i]) { void dots[i].offsetWidth; dots[i].classList.add("is-active"); }
+    }
+    function play() { if (!timer && !reduceMotion) timer = setInterval(function () { show(i + 1); }, SLIDE_MS); }
+    function stop() { clearInterval(timer); timer = null; }
+    if (dots[0]) dots[0].classList.add("is-active");
+    frame.addEventListener("mouseenter", stop);
+    frame.addEventListener("mouseleave", function () { if (visible) play(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) play(); else stop();
+      }, { threshold: 0.3 }).observe(frame);
+    } else {
+      play();
+    }
+  });
+
+  // Stagger project cards and tilt them toward the pointer
+  document.querySelectorAll(".project-grid .project").forEach(function (card, n) {
+    card.style.setProperty("--stagger", n % 3);
+    if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = "perspective(900px) rotateX(" + (-y * 6).toFixed(2) + "deg) rotateY(" + (x * 8).toFixed(2) + "deg) translateY(-6px)";
+    });
+    card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+  });
+})();
