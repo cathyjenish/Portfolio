@@ -6,7 +6,7 @@
   <title>Catherine Jenishtha J | Software Developer (Python, Django, React, Flutter)</title>
   <meta name="description" content="Catherine Jenishtha J is a Chennai-based software developer building web and mobile apps with Python, Django, React and Flutter. See her experience, projects and skills.">
   <meta name="author" content="Catherine Jenishtha J">
-  <meta name="theme-color" content="#2a0040">
+  <meta name="theme-color" content="#09090b">
   <link rel="canonical" href="https://cathyjenish.github.io/Portfolio/">
 
   <!-- Open Graph / social previews -->
@@ -26,14 +26,21 @@
   <meta name="twitter:description" content="Full-stack and mobile developer working with Python, Django, React and Flutter in Chennai, India.">
   <meta name="twitter:image" content="https://cathyjenish.github.io/Portfolio/assets/img/og-image.png">
 
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="icon" href="assets/img/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+
+  <script>
+    document.documentElement.classList.add("js");
+    /* If the main script never loads (old cache, slow network), show everything after 3s */
+    setTimeout(function () { if (!window.__cjReady) document.documentElement.classList.add("no-anim"); }, 3000);
+  </script>
+  <link rel="icon" href="assets/img/favicon.png?v=5" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png?v=5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="assets/css/main.css">
+  <!-- ?v= makes browsers (iPhone Safari especially) fetch the new file instead of an old cached copy -->
+  <link rel="stylesheet" href="assets/css/main.css?v=5">
+  <link rel="preload" as="image" href="assets/img/work/gymbeez-dashboard.webp">
 
   <script type="application/ld+json">
   {
@@ -42,7 +49,7 @@
     "name": "Catherine Jenishtha J",
     "jobTitle": "Software Developer",
     "url": "https://cathyjenish.github.io/Portfolio/",
-    "image": "https://cathyjenish.github.io/Portfolio/girl2.png",
+    "image": "https://cathyjenish.github.io/Portfolio/assets/img/avatar-lg.webp",
     "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" },
     "worksFor": { "@type": "Organization", "name": "Amorio Technologies Pvt. Ltd." },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "S A Engineering College" },
@@ -56,441 +63,440 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
-  <header class="site-header" id="top">
+  <header class="header" id="top">
     <nav class="nav container" aria-label="Main">
       <a href="#top" class="brand" aria-label="Catherine Jenishtha J, back to top">
-        <img class="brand-mark brand-avatar" src="assets/img/avatar.webp" width="40" height="40" alt="">
-        <span class="brand-name">Catherine Jenishtha J</span>
+        <img class="brand-avatar" src="assets/img/avatar.webp" width="36" height="36" alt="">
+        <span class="brand-name">Catherine <span>Jenishtha J</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
         <span class="sr-only">Open menu</span>
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        <span class="bars" aria-hidden="true"><i></i><i></i></span>
       </button>
       <ul class="nav-menu" id="nav-menu">
+        <li><a href="#work">Work</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#journey">Journey</a></li>
-        <li><a href="#binarybeez">Binary Beez</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact" class="nav-cta">Contact</a></li>
+        <li><a href="#contact" class="nav-cta">Get in touch</a></li>
       </ul>
     </nav>
   </header>
 
-  <!-- Walkthrough rail: shows which step of the story you're on (desktop) -->
-  <nav class="rail" aria-label="Walkthrough steps">
-    <ol>
-      <li><a href="#intro" data-step="intro"><span class="rail-num">01</span><span class="rail-label">Hello</span></a></li>
-      <li><a href="#about" data-step="about"><span class="rail-num">02</span><span class="rail-label">About</span></a></li>
-      <li><a href="#journey" data-step="journey"><span class="rail-num">03</span><span class="rail-label">Journey</span></a></li>
-      <li><a href="#binarybeez" data-step="binarybeez"><span class="rail-num">04</span><span class="rail-label">Binary Beez</span></a></li>
-      <li><a href="#projects" data-step="projects"><span class="rail-num">05</span><span class="rail-label">Projects</span></a></li>
-      <li><a href="#skills" data-step="skills"><span class="rail-num">06</span><span class="rail-label">Skills</span></a></li>
-      <li><a href="#contact" data-step="contact"><span class="rail-num">07</span><span class="rail-label">Contact</span></a></li>
-    </ol>
-  </nav>
-
   <main id="main">
-    <!-- 01 Hero -->
-    <section class="hero" id="intro" aria-labelledby="hero-title">
-      <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
-      <canvas class="hero-sparkles" aria-hidden="true"></canvas>
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Chennai, India</p>
-          <h1 id="hero-title">Hi, I'm <span class="gradient-text">Catherine Jenishtha J</span></h1>
-          <p class="hero-role">I build <span class="rotator" aria-live="off"><span class="rotator-word">full-stack web apps</span></span><span class="caret" aria-hidden="true"></span></p>
-          <p class="sr-only">I build full-stack web apps, Flutter mobile apps, admin panels and REST APIs.</p>
-          <p class="hero-summary">Software developer working with Python, Django, React and Flutter. I've built BeezInvite and GymBeez end to end, an e-commerce admin portal and a hospital management system.</p>
-          <div class="hero-actions">
-            <a href="#about" class="btn btn-primary">Start the walkthrough <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-            <a href="#binarybeez" class="btn btn-ghost">See my products</a>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid-lines"></div>
+        <div class="glow glow-a"></div>
+        <div class="glow glow-b"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="pill intro" style="--d:0"><span class="pulse" aria-hidden="true"></span> Open to software developer roles · Chennai</p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="ln"><span class="intro" style="--d:1">I build web and</span></span>
+            <span class="ln"><span class="intro" style="--d:2">mobile products,</span></span>
+            <span class="ln"><span class="intro" style="--d:3"><em class="serif grad">end to end.</em></span></span>
+          </h1>
+          <p class="lead intro" style="--d:4">I'm <strong>Catherine Jenishtha J</strong>, a full-stack developer working with Python, Django, React and Flutter. For Binary Beez I built BeezInvite and GymBeez, from the admin panel to the screens customers use.</p>
+          <div class="actions intro" style="--d:5">
+            <a href="#work" class="btn btn-primary">See my work <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
           </div>
-          <ul class="hero-social" aria-label="Profiles">
-            <li><a href="https://www.linkedin.com/in/catherine-jenishtha-j-61820b222/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
-            <li><a href="https://github.com/cathyjenish" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
-            <li><a href="https://www.instagram.com/_cathy.sketches_/" target="_blank" rel="noopener" aria-label="Instagram (sketches)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+          <ul class="stats intro" style="--d:6" aria-label="Highlights">
+            <li><strong data-count="2">2</strong><span>live products built end to end</span></li>
+            <li><strong data-count="90" data-suffix="%">90%</strong><span>less buffering in a drone video app</span></li>
+            <li><strong data-count="8.4" data-decimals="1">8.4</strong><span>CGPA, B.E. Computer Science</span></li>
           </ul>
         </div>
-        <div class="hero-art">
-          <div class="orbit" aria-hidden="true">
-            <span class="orbit-chip" style="--i:0"><i class="fa-brands fa-python"></i></span>
-            <span class="orbit-chip" style="--i:1"><i class="fa-brands fa-react"></i></span>
-            <span class="orbit-chip" style="--i:2"><i class="fa-brands fa-js"></i></span>
-            <span class="orbit-chip" style="--i:3"><i class="fa-solid fa-mobile-screen"></i></span>
-            <span class="orbit-chip" style="--i:4"><i class="fa-solid fa-database"></i></span>
-          </div>
-          <img src="girl2.png" width="500" height="500" alt="Illustration of a developer in a yellow hoodie working on a laptop">
+
+        <div class="hero-visual intro" style="--d:3" aria-label="Screens from products I built">
+          <figure class="device-browser" data-slideshow>
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">gym.binarybeez.com</span></div>
+            <div class="screen">
+              <img class="is-active" src="assets/img/work/gymbeez-dashboard.webp" width="1120" height="700" alt="GymBeez dashboard showing members inside the gym and today's check-ins" data-url="gym.binarybeez.com">
+              <img src="assets/img/work/beezinvite-home.webp" width="1120" height="700" loading="lazy" alt="BeezInvite home page with an animated wedding invitation" data-url="invite.binarybeez.com">
+              <img src="assets/img/work/gymbeez-modules.webp" width="1120" height="700" loading="lazy" alt="GymBeez front desk features: check-in, GST invoices and reminders" data-url="gym.binarybeez.com">
+            </div>
+          </figure>
+          <figure class="device-phone" data-slideshow data-delay="1500">
+            <div class="notch" aria-hidden="true"></div>
+            <div class="screen">
+              <img class="is-active" src="assets/img/work/beezinvite-phone-temple.webp" width="400" height="784" alt="BeezInvite wedding invitation that opens with temple doors">
+              <img src="assets/img/work/beezinvite-phone-nikah.webp" width="400" height="784" loading="lazy" alt="BeezInvite Nikah invitation with a dupatta to lift">
+            </div>
+          </figure>
+          <span class="chip-float f1" aria-hidden="true"><i class="fa-solid fa-gauge-high"></i> Admin panel</span>
+          <span class="chip-float f2" aria-hidden="true"><i class="fa-solid fa-mobile-screen-button"></i> Customer app</span>
+          <span class="chip-float f3" aria-hidden="true"><i class="fa-solid fa-code"></i> REST APIs</span>
         </div>
       </div>
-      <ul class="container stats" aria-label="Highlights">
-        <li><strong data-count="2">2</strong><span>live products built end to end</span></li>
-        <li><strong data-count="90" data-suffix="%">90%</strong><span>less video buffering in a drone streaming app</span></li>
-        <li><strong data-count="8.4" data-decimals="1">8.4</strong><span>CGPA, B.E. Computer Science</span></li>
-      </ul>
-      <a href="#about" class="scroll-cue" aria-label="Scroll to About"><span></span></a>
+
+      <a href="#work" class="scroll-hint" aria-label="Scroll to my work"><span></span></a>
     </section>
 
-    <!-- Continuous tech ticker -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>Python</span><span>Django</span><span>React</span><span>Flutter</span><span>Dart</span><span>REST APIs</span><span>PostgreSQL</span><span>MySQL</span><span>Firebase</span><span>Node.js</span><span>JavaScript</span><span>AWS EC2</span><span>Azure</span><span>OpenCV</span><span>YOLOv5</span><span>Git</span>
-        <span>Python</span><span>Django</span><span>React</span><span>Flutter</span><span>Dart</span><span>REST APIs</span><span>PostgreSQL</span><span>MySQL</span><span>Firebase</span><span>Node.js</span><span>JavaScript</span><span>AWS EC2</span><span>Azure</span><span>OpenCV</span><span>YOLOv5</span><span>Git</span>
+    <!-- Tech marquee -->
+    <div class="marquee" aria-label="Technologies I use">
+      <div class="marquee-track">
+        <ul>
+          <li><i class="fa-brands fa-python" aria-hidden="true"></i> Python</li><li>Django</li><li><i class="fa-brands fa-react" aria-hidden="true"></i> React</li><li>Flutter</li><li>Dart</li><li>REST APIs</li><li>PostgreSQL</li><li>MySQL</li><li>Firebase</li><li><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</li><li><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</li><li><i class="fa-brands fa-aws" aria-hidden="true"></i> AWS EC2</li><li><i class="fa-brands fa-microsoft" aria-hidden="true"></i> Azure</li><li>OpenCV</li><li><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><i class="fa-brands fa-python"></i> Python</li><li>Django</li><li><i class="fa-brands fa-react"></i> React</li><li>Flutter</li><li>Dart</li><li>REST APIs</li><li>PostgreSQL</li><li>MySQL</li><li>Firebase</li><li><i class="fa-brands fa-node-js"></i> Node.js</li><li><i class="fa-brands fa-js"></i> JavaScript</li><li><i class="fa-brands fa-aws"></i> AWS EC2</li><li><i class="fa-brands fa-microsoft"></i> Azure</li><li>OpenCV</li><li><i class="fa-brands fa-git-alt"></i> Git</li>
+        </ul>
       </div>
     </div>
 
-    <!-- 02 About -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div class="about-art reveal" data-reveal="left">
-          <img src="skills/girl.png" width="459" height="544" loading="lazy" alt="Illustration of a woman thinking, chin resting on her hand">
-        </div>
-        <div class="reveal" data-reveal="right">
-          <p class="step-label"><span>02</span> About me</p>
-          <h2 id="about-title" class="section-title">A developer who owns features from API to app screen</h2>
-          <p>I'm a Computer Science and Engineering graduate from S A Engineering College (Anna University), now working as a software developer at Amorio Technologies in Chennai. I build full-stack web apps with Django and React, and mobile apps with Flutter, including payment gateway and Firebase push notification integrations.</p>
-          <p>For Binary Beez I developed BeezInvite and GymBeez end to end, from the admin panel to the screens customers use every day.</p>
-          <p>My first role was at Mspace Drone Technology, where I wrote path planning algorithms for drone routing and rebuilt a video streaming tool over a mesh network, cutting buffering by 90%. Outside code, I sketch and do graphic design.</p>
-          <ul class="quick-facts">
-            <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Software Developer, Amorio Technologies</li>
+    <!-- Selected work -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>01</span> Selected work</p>
+          <h2 class="h2" id="work-title">Two live products, <em class="serif">built end to end</em></h2>
+          <p class="section-lead">I developed both for <a href="https://binarybeez.com/" target="_blank" rel="noopener">Binary Beez</a>, a software and digital marketing company in Chennai. On each one I built the whole product: the admin panel and everything customers see.</p>
+        </header>
+
+        <!-- Case study: BeezInvite -->
+        <article class="case" aria-labelledby="case-invite">
+          <div class="case-info">
+            <div class="case-sticky reveal">
+              <p class="case-num">01 <span>/ Digital invitations</span></p>
+              <h3 class="case-title" id="case-invite">BeezInvite</h3>
+              <p class="case-pitch">Animated, interactive invitations for weddings, birthdays and other celebrations, shared with guests as one link.</p>
+              <dl class="meta">
+                <div><dt>Role</dt><dd>Full-stack developer, end to end</dd></div>
+                <div><dt>Scope</dt><dd>Admin panel and customer-facing site</dd></div>
+                <div><dt>Status</dt><dd><span class="live-dot" aria-hidden="true"></span> Live</dd></div>
+              </dl>
+              <h4 class="mini-title">Highlights</h4>
+              <ul class="checks">
+                <li>23+ animated templates for weddings, birthdays, baby showers and more</li>
+                <li>Interactive moments: guests open temple doors, light a lamp or lift a dupatta</li>
+                <li>RSVP tracking, a live countdown and a wishes wall</li>
+                <li>Personal guest links, passcode privacy and QR sharing</li>
+              </ul>
+              <a class="btn btn-ghost btn-sm" href="https://invite.binarybeez.com/" target="_blank" rel="noopener">Visit invite.binarybeez.com <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <div class="case-media">
+            <figure class="shot reveal-media">
+              <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">invite.binarybeez.com</span></div>
+                <img src="assets/img/work/beezinvite-home.webp" width="1120" height="700" loading="lazy" alt="BeezInvite home page with an animated wedding invitation on a phone"></div>
+              <figcaption>Home page, where customers pick an occasion and start an invitation</figcaption>
+            </figure>
+            <div class="shot-pair">
+              <figure class="shot shot-phone reveal-media">
+                <div class="phone-frame"><img src="assets/img/work/beezinvite-phone-temple.webp" width="400" height="784" loading="lazy" alt="Wedding invitation that opens with carved temple doors"></div>
+                <figcaption>Temple doors that guests push open</figcaption>
+              </figure>
+              <figure class="shot shot-phone reveal-media">
+                <div class="phone-frame"><img src="assets/img/work/beezinvite-phone-nikah.webp" width="400" height="784" loading="lazy" alt="Nikah invitation where guests lift a dupatta to reveal the details"></div>
+                <figcaption>A Nikah invite with a dupatta to lift</figcaption>
+              </figure>
+            </div>
+            <figure class="shot reveal-media">
+              <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">invite.binarybeez.com/templates</span></div>
+                <img src="assets/img/work/beezinvite-templates.webp" width="1120" height="700" loading="lazy" alt="BeezInvite template gallery of illustrated wedding invitations"></div>
+              <figcaption>Template gallery</figcaption>
+            </figure>
+            <figure class="shot reveal-media">
+              <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">invite.binarybeez.com</span></div>
+                <img src="assets/img/work/beezinvite-custom.webp" width="1120" height="700" loading="lazy" alt="BeezInvite custom invitation request screen"></div>
+              <figcaption>Custom invitation requests</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Case study: GymBeez -->
+        <article class="case" aria-labelledby="case-gym">
+          <div class="case-info">
+            <div class="case-sticky reveal">
+              <p class="case-num">02 <span>/ Gym management SaaS</span></p>
+              <h3 class="case-title" id="case-gym">GymBeez</h3>
+              <p class="case-pitch">Software that runs a gym's front desk, billing and member experience, for a single gym or many branches.</p>
+              <dl class="meta">
+                <div><dt>Role</dt><dd>Full-stack developer, end to end</dd></div>
+                <div><dt>Scope</dt><dd>Admin panel and member-facing app</dd></div>
+                <div><dt>Status</dt><dd><span class="live-dot" aria-hidden="true"></span> Live</dd></div>
+              </dl>
+              <h4 class="mini-title">Highlights</h4>
+              <ul class="checks">
+                <li>QR and biometric check-in with a live count of who is inside</li>
+                <li>GST invoices, UPI payment links and WhatsApp renewal reminders</li>
+                <li>Member portal, trainer workspace and multi-branch reports</li>
+              </ul>
+              <a class="btn btn-ghost btn-sm" href="https://gym.binarybeez.com/" target="_blank" rel="noopener">Visit gym.binarybeez.com <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <div class="case-media">
+            <figure class="shot reveal-media">
+              <div class="frame frame-dark"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">gym.binarybeez.com</span></div>
+                <img src="assets/img/work/gymbeez-dashboard.webp" width="1120" height="700" loading="lazy" alt="GymBeez home page with a live gym dashboard"></div>
+              <figcaption>Live dashboard with check-ins and fees at a glance</figcaption>
+            </figure>
+            <figure class="shot reveal-media">
+              <div class="frame frame-dark"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">gym.binarybeez.com</span></div>
+                <img src="assets/img/work/gymbeez-modules.webp" width="1120" height="700" loading="lazy" alt="GymBeez front desk module with check-in, GST invoice and reminder features"></div>
+              <figcaption>Front desk: check-in, GST billing and reminders</figcaption>
+            </figure>
+            <figure class="shot reveal-media">
+              <div class="frame frame-dark"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">gym.binarybeez.com</span></div>
+                <img src="assets/img/work/gymbeez-portal.webp" width="1120" height="700" loading="lazy" alt="GymBeez member portal and trainer workspace on phones"></div>
+              <figcaption>Member portal and trainer workspace</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Free tools: compact -->
+        <article class="tools-card reveal" aria-labelledby="tools-title">
+          <div class="tools-copy">
+            <p class="case-num">03 <span>/ Free web tools</span></p>
+            <h3 class="h3" id="tools-title">Binary Beez free tools</h3>
+            <p>20 free browser tools for SEO, content, social media and business, such as a GST calculator and an invoice generator. No sign-up needed.</p>
+            <a class="link-arrow" href="https://binarybeez.com/tools/" target="_blank" rel="noopener">See the tools <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="tools-shots">
+            <img src="assets/img/work/tools-home.webp" width="1120" height="700" loading="lazy" alt="Binary Beez free tools home page">
+            <img src="assets/img/work/tools-list.webp" width="1120" height="700" loading="lazy" alt="List of Binary Beez SEO and content tools">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section-tint" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <div class="about-card reveal">
+          <img src="assets/img/avatar-lg.webp" width="320" height="320" loading="lazy" alt="Illustrated portrait of Catherine with glasses, coding on a laptop">
+          <ul class="facts">
+            <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Software Developer at Amorio Technologies</li>
             <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> B.E. CSE, 2024 · CGPA 8.4</li>
             <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Chennai, India</li>
           </ul>
         </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow"><span>02</span> About</p>
+          <h2 class="h2" id="about-title">I own features from the <em class="serif">API to the app screen</em></h2>
+          <p class="big">I'm a Computer Science graduate from S A Engineering College (Anna University), now a software developer at Amorio Technologies in Chennai.</p>
+          <p>I build full-stack web apps with Django and React, and mobile apps with Flutter, including payment gateway and Firebase push notification integrations. I like taking a product from a rough idea to something real people use every day, which is what I did with BeezInvite and GymBeez.</p>
+          <p>Before that, at Mspace Drone Technology, I wrote path planning algorithms for drone routing and rebuilt a video streaming tool over a mesh network, cutting buffering by 90%. Outside code, I sketch and do graphic design.</p>
+        </div>
       </div>
     </section>
 
-    <!-- 03 Journey -->
-    <section class="section section-alt" id="journey" aria-labelledby="journey-title">
-      <div class="container">
-        <p class="step-label"><span>03</span> My journey</p>
-        <h2 id="journey-title" class="section-title">From classroom to production</h2>
-        <ol class="journey">
-          <li class="journey-item reveal">
-            <div class="journey-dot" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
-            <article class="card">
-              <header class="card-head">
-                <div>
-                  <h3>Junior Software Developer</h3>
-                  <p class="org">Amorio Technologies Pvt. Ltd. · Chennai</p>
-                </div>
-                <p class="date"><time datetime="2025-10">Oct 2025</time> to Present</p>
-              </header>
-              <ul class="bullets">
-                <li>Built a full-stack e-commerce admin portal with React and Django covering product management, gallery handling and supplier onboarding, connected through RESTful APIs.</li>
-                <li>Developed a hospital management system with a Django backend, a React web app and a Flutter mobile app for patient records, appointment scheduling and doctor management.</li>
-                <li>Built Flutter mobile app screens and their backend integration, including a payment gateway and Firebase push notifications.</li>
-                <li>Handled client communication end to end, turning feedback into fixes and features delivered on schedule.</li>
-              </ul>
-              <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>React</li><li>Flutter</li><li>REST APIs</li><li>Firebase</li></ul>
-            </article>
-          </li>
-          <li class="journey-item reveal">
-            <div class="journey-dot" aria-hidden="true"><i class="fa-solid fa-award"></i></div>
-            <article class="card card-compact">
-              <header class="card-head">
-                <div>
-                  <h3>Python Developer Internship (Best Performer)</h3>
-                  <p class="org">Elevate Labs</p>
-                </div>
-                <p class="date"><time datetime="2025-09">Sep 2025</time></p>
-              </header>
-            </article>
-          </li>
-          <li class="journey-item reveal">
-            <div class="journey-dot" aria-hidden="true"><i class="fa-solid fa-cloud"></i></div>
-            <article class="card card-compact">
-              <header class="card-head">
-                <div>
-                  <h3>Cloud Computing Fundamentals (AWS, Azure, IBM Cloud)</h3>
-                  <p class="org">IBM SkillsBuild</p>
-                </div>
-                <p class="date"><time datetime="2025-07">Jul 2025</time></p>
-              </header>
-            </article>
-          </li>
-          <li class="journey-item reveal">
-            <div class="journey-dot" aria-hidden="true"><i class="fa-solid fa-helicopter"></i></div>
-            <article class="card card-media">
-              <div class="card-media-body">
-                <header class="card-head">
-                  <div>
-                    <h3>Project Assistant, Software Developer</h3>
-                    <p class="org">Mspace Drone Technology Pvt. Ltd. · Chennai · <a href="https://www.mspacedronetech.com/" target="_blank" rel="noopener">mspacedronetech.com</a></p>
-                  </div>
-                  <p class="date"><time datetime="2023-09">Sep 2023</time> to <time datetime="2024-07">Jul 2024</time></p>
-                </header>
-                <ul class="bullets">
+    <!-- Experience -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="container split">
+        <header class="split-head">
+          <div class="split-sticky reveal">
+            <p class="eyebrow"><span>03</span> Experience</p>
+            <h2 class="h2" id="exp-title">Where I've <em class="serif">worked</em></h2>
+          </div>
+        </header>
+        <div class="split-body">
+          <ol class="roles">
+            <li class="role reveal">
+              <p class="role-date"><time datetime="2025-10">Oct 2025</time> to Present</p>
+              <div>
+                <h3 class="role-title">Junior Software Developer</h3>
+                <p class="role-org">Amorio Technologies Pvt. Ltd. · Chennai</p>
+                <ul class="role-points">
+                  <li>Built a full-stack e-commerce admin portal with React and Django for product management, gallery handling and supplier onboarding, connected through REST APIs.</li>
+                  <li>Developed a hospital management system with a Django backend, a React web app and a Flutter mobile app for patient records, appointments and doctor management.</li>
+                  <li>Built Flutter app screens and their backend integration, including a payment gateway and Firebase push notifications.</li>
+                  <li>Worked directly with clients, turning feedback into fixes and features delivered on schedule.</li>
+                </ul>
+                <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>React</li><li>Flutter</li><li>REST APIs</li><li>Firebase</li></ul>
+              </div>
+            </li>
+            <li class="role reveal">
+              <p class="role-date"><time datetime="2023-09">Sep 2023</time> to <time datetime="2024-07">Jul 2024</time></p>
+              <div>
+                <h3 class="role-title">Project Assistant, Software Developer</h3>
+                <p class="role-org">Mspace Drone Technology Pvt. Ltd. · Chennai</p>
+                <ul class="role-points">
                   <li>Developed shortest-path planning algorithms in Python using Dijkstra's method for drone routing.</li>
                   <li>Built a Tkinter app for video streaming over a mesh network, reducing buffering by 90% and fixing crash issues.</li>
-                  <li>Designed and implemented image processing techniques to automate and extend drone operations.</li>
+                  <li>Designed image processing techniques to automate and extend drone operations.</li>
                 </ul>
                 <ul class="tags" aria-label="Technologies"><li>Python</li><li>Tkinter</li><li>OpenCV</li><li>YOLOv5</li><li>Keras</li></ul>
               </div>
-              <img class="drone" src="assets/img/work/drone.webp" width="720" height="331" loading="lazy" alt="Illustration of a quadcopter drone">
-            </article>
-          </li>
-          <li class="journey-item reveal">
-            <div class="journey-dot" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></div>
-            <article class="card">
-              <header class="card-head">
-                <div>
-                  <h3>B.E. Computer Science and Engineering</h3>
-                  <p class="org">S A Engineering College (Anna University) · Chennai · CGPA 8.4 / 10</p>
-                </div>
-                <p class="date"><time datetime="2020">2020</time> to <time datetime="2024">2024</time></p>
-              </header>
-              <p class="card-note">Also completed Full Stack Development using MEAN (MongoDB, Express.js, Angular, Node.js) in Oct 2022.</p>
-            </article>
-          </li>
-        </ol>
+            </li>
+          </ol>
+
+          <h3 class="sub-title reveal">Education and certifications</h3>
+          <ul class="creds">
+            <li class="cred reveal"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><div><strong>B.E. Computer Science and Engineering</strong><span>S A Engineering College (Anna University) · 2020 to 2024 · CGPA 8.4</span></div></li>
+            <li class="cred reveal"><i class="fa-solid fa-trophy" aria-hidden="true"></i><div><strong>Python Developer Internship, Best Performer</strong><span>Elevate Labs · Sep 2025</span></div></li>
+            <li class="cred reveal"><i class="fa-solid fa-cloud" aria-hidden="true"></i><div><strong>Cloud Computing Fundamentals (AWS, Azure, IBM Cloud)</strong><span>IBM SkillsBuild · Jul 2025</span></div></li>
+            <li class="cred reveal"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><div><strong>Full Stack Development with MEAN</strong><span>MongoDB, Express.js, Angular, Node.js · Oct 2022</span></div></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- 04 Binary Beez products -->
-    <section class="section" id="binarybeez" aria-labelledby="bb-title">
+    <!-- Projects -->
+    <section class="section section-tint" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <p class="step-label"><span>04</span> Products I built</p>
-        <h2 id="bb-title" class="section-title">Binary Beez: built end to end</h2>
-        <p class="section-intro">I developed these live products for <a href="https://binarybeez.com/" target="_blank" rel="noopener">Binary Beez</a>, a software and digital marketing company in Chennai, covering both the admin panel and the side customers use.</p>
-
-        <article class="showcase reveal">
-          <div class="showcase-text">
-            <p class="showcase-kicker"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> Digital invitations</p>
-            <h3>BeezInvite</h3>
-            <p>Animated digital invitations for weddings, birthdays and other celebrations, shared with guests as one link. I built the whole product: the admin panel and the user-facing site.</p>
-            <ul class="feature-list">
-              <li>23+ animated templates across weddings, birthdays, baby showers and more</li>
-              <li>RSVP tracking, live countdown and a wishes wall for guests</li>
-              <li>Personalised guest links, passcode privacy and QR sharing</li>
-            </ul>
-            <ul class="tags"><li>Full stack</li><li>Admin panel</li><li>Animated templates</li></ul>
-            <a class="btn btn-ghost btn-sm" href="https://invite.binarybeez.com/" target="_blank" rel="noopener">Visit BeezInvite <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </div>
-          <div class="browser" data-slideshow>
-            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>invite.binarybeez.com</span></div>
-            <div class="browser-screen">
-              <img src="assets/img/work/beezinvite-home.webp" width="1120" height="700" loading="lazy" alt="BeezInvite home page with an animated wedding invitation on a phone" class="is-active">
-              <img src="assets/img/work/beezinvite-templates.webp" width="1120" height="700" loading="lazy" alt="BeezInvite template gallery of illustrated wedding invitations">
-              <img src="assets/img/work/beezinvite-custom.webp" width="1120" height="700" loading="lazy" alt="BeezInvite custom invitation request screen">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>04</span> Projects</p>
+          <h2 class="h2" id="projects-title">Personal and <em class="serif">academic builds</em></h2>
+        </header>
+        <ul class="bento">
+          <li class="tile tile-wide reveal">
+            <div class="tile-visual"><img src="projects/images/Network-prediction.jpeg" width="960" height="549" loading="lazy" alt="Abstract network graph of connected nodes"></div>
+            <div class="tile-body">
+              <h3>Network traffic prediction</h3>
+              <p>Forecasts network traffic from historical patterns with machine learning, to plan capacity and spot anomalies.</p>
+              <ul class="tags"><li>Python</li><li>Machine learning</li><li>Forecasting</li></ul>
+              <a class="link-arrow" href="https://github.com/cathyjenish/Network-traffic-prediction" target="_blank" rel="noopener">View code <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          </div>
-        </article>
-
-        <article class="showcase showcase-flip reveal">
-          <div class="showcase-text">
-            <p class="showcase-kicker"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> Gym management SaaS</p>
-            <h3>GymBeez</h3>
-            <p>Gym management software for check-ins, fees, GST bills and workouts, for a single gym or many branches. I built the whole product: the admin panel and the user-facing app.</p>
-            <ul class="feature-list">
-              <li>QR and biometric check-in with a live count of who is inside</li>
-              <li>GST invoices, UPI payment links and WhatsApp renewal reminders</li>
-              <li>Member portal, trainer workspace and multi-branch reports</li>
-            </ul>
-            <ul class="tags"><li>Full stack</li><li>Admin panel</li><li>SaaS</li><li>Billing</li></ul>
-            <a class="btn btn-ghost btn-sm" href="https://gym.binarybeez.com/" target="_blank" rel="noopener">Visit GymBeez <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </div>
-          <div class="browser browser-dark" data-slideshow>
-            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>gym.binarybeez.com</span></div>
-            <div class="browser-screen">
-              <img src="assets/img/work/gymbeez-dashboard.webp" width="1120" height="700" loading="lazy" alt="GymBeez home page with a live gym dashboard" class="is-active">
-              <img src="assets/img/work/gymbeez-modules.webp" width="1120" height="700" loading="lazy" alt="GymBeez front desk module with check-in, GST invoice and reminder features">
-              <img src="assets/img/work/gymbeez-portal.webp" width="1120" height="700" loading="lazy" alt="GymBeez member portal and trainer workspace on phones">
-            </div>
-            <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          </div>
-        </article>
-
-        <article class="showcase reveal">
-          <div class="showcase-text">
-            <p class="showcase-kicker"><i class="fa-solid fa-toolbox" aria-hidden="true"></i> Free web tools</p>
-            <h3>Binary Beez free tools</h3>
-            <p>20 free browser-based tools for SEO, content, social media, business and networking, such as a GST calculator and an invoice generator, that work without signing up.</p>
-            <ul class="tags"><li>Web tools</li><li>Calculators</li><li>No sign-up</li></ul>
-            <a class="btn btn-ghost btn-sm" href="https://binarybeez.com/tools/" target="_blank" rel="noopener">See the tools <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-          </div>
-          <div class="browser" data-slideshow>
-            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>binarybeez.com/tools</span></div>
-            <div class="browser-screen">
-              <img src="assets/img/work/tools-home.webp" width="1120" height="700" loading="lazy" alt="Binary Beez free tools home page" class="is-active">
-              <img src="assets/img/work/tools-list.webp" width="1120" height="700" loading="lazy" alt="List of Binary Beez SEO and content tools">
-            </div>
-            <div class="browser-dots" aria-hidden="true"><span></span><span></span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 05 Projects -->
-    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <p class="step-label"><span>05</span> Things I've built</p>
-        <h2 id="projects-title" class="section-title">Personal and academic projects</h2>
-        <ul class="project-grid">
-          <li class="project reveal">
-            <div class="project-media tile tile-teal" aria-hidden="true"><i class="fa-solid fa-user-check"></i></div>
-            <div class="project-body">
-              <h3>Face recognition IoT attendance system</h3>
-              <p>Automated check-in and check-out using an ESP32-CAM, a speaker and a trained facial recognition model.</p>
-              <ul class="tags"><li>ESP32-CAM</li><li>Python</li><li>Face recognition</li><li>IoT</li></ul>
+          </li>
+          <li class="tile reveal">
+            <div class="tile-visual art art-violet" aria-hidden="true"><i class="fa-solid fa-user-check"></i></div>
+            <div class="tile-body">
+              <h3>Face recognition attendance (IoT)</h3>
+              <p>Automatic check-in and check-out with an ESP32-CAM, a speaker and a trained face recognition model.</p>
+              <ul class="tags"><li>ESP32-CAM</li><li>Python</li><li>IoT</li></ul>
               <!-- TODO: add a GitHub or demo link for this project -->
             </div>
           </li>
-          <li class="project reveal">
-            <div class="project-media tile tile-purple" aria-hidden="true"><i class="fa-solid fa-draw-polygon"></i></div>
-            <div class="project-body">
-              <h3>Path planning with polygon obstacle avoidance</h3>
-              <p>A Python algorithm that routes autonomous systems safely around polygonal obstacles.</p>
-              <ul class="tags"><li>Python</li><li>Algorithms</li><li>Robotics</li></ul>
+          <li class="tile reveal">
+            <div class="tile-visual"><img src="projects/images/imagination.png" width="902" height="498" loading="lazy" alt="Sample artwork from the Imagination to Reality text-to-image app"></div>
+            <div class="tile-body">
+              <h3>Imagination to Reality</h3>
+              <p>A Django app that turns text descriptions into AI-generated images.</p>
+              <ul class="tags"><li>Django</li><li>Generative AI</li></ul>
+              <!-- TODO: add a GitHub or demo link for this project -->
+            </div>
+          </li>
+          <li class="tile reveal">
+            <div class="tile-visual art art-pink" aria-hidden="true"><i class="fa-solid fa-route"></i></div>
+            <div class="tile-body">
+              <h3>Shortest path planning (PRM)</h3>
+              <p>Probabilistic Roadmaps, a path planning algorithm used in robotics.</p>
+              <ul class="tags"><li>Python</li><li>Robotics</li></ul>
+              <a class="link-arrow" href="https://github.com/cathyjenish/Shortest-path-planning" target="_blank" rel="noopener">View code <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </li>
+          <li class="tile reveal">
+            <div class="tile-visual art art-amber" aria-hidden="true"><i class="fa-solid fa-video"></i></div>
+            <div class="tile-body">
+              <h3>Live multi-video streaming</h3>
+              <p>A desktop GUI that streams several live video feeds at once without interruption.</p>
+              <ul class="tags"><li>Python</li><li>Tkinter</li></ul>
+              <a class="link-arrow" href="https://github.com/cathyjenish/video-streaming-gui" target="_blank" rel="noopener">View code <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </li>
+          <li class="tile reveal">
+            <div class="tile-visual"><img src="projects/images/heart.jpg" width="736" height="490" loading="lazy" alt="Illustration of a heart with a heartbeat line"></div>
+            <div class="tile-body">
+              <h3>Heart disease prediction device</h3>
+              <p>Monitors temperature, moisture and heartbeat to predict heart disease, and raises an alarm in severe cases.</p>
+              <ul class="tags"><li>IoT</li><li>Sensors</li><li>ML</li></ul>
+              <!-- TODO: add a GitHub or demo link for this project -->
+            </div>
+          </li>
+          <li class="tile reveal">
+            <div class="tile-visual art art-teal" aria-hidden="true"><i class="fa-solid fa-draw-polygon"></i></div>
+            <div class="tile-body">
+              <h3>Polygon obstacle avoidance</h3>
+              <p>Routes autonomous systems safely around polygon-shaped obstacles.</p>
+              <ul class="tags"><li>Python</li><li>Algorithms</li></ul>
               <!-- TODO: add the GitHub link for this project -->
             </div>
           </li>
-          <li class="project reveal">
-            <div class="project-media tile tile-blue" aria-hidden="true"><i class="fa-brands fa-microsoft"></i></div>
-            <div class="project-body">
-              <h3>Static website on Azure Blob Storage</h3>
+          <li class="tile reveal">
+            <div class="tile-visual art art-blue" aria-hidden="true"><i class="fa-brands fa-microsoft"></i></div>
+            <div class="tile-body">
+              <h3>Static site on Azure Blob Storage</h3>
               <p>Hosted and deployed a static website on Azure Blob Storage.</p>
-              <ul class="tags"><li>Azure</li><li>Blob Storage</li><li>HTML/CSS</li></ul>
+              <ul class="tags"><li>Azure</li><li>Cloud</li></ul>
               <!-- TODO: add the live site link -->
-            </div>
-          </li>
-          <li class="project reveal">
-            <img class="project-media" src="projects/images/Network-prediction.jpeg" width="960" height="549" loading="lazy" alt="Abstract network graph of connected nodes">
-            <div class="project-body">
-              <h3>Network traffic prediction</h3>
-              <p>Forecasts future network traffic from historical patterns with machine learning, to plan capacity and spot anomalies.</p>
-              <ul class="tags"><li>Python</li><li>Machine learning</li><li>Forecasting</li></ul>
-              <a class="project-link" href="https://github.com/cathyjenish/Network-traffic-prediction" target="_blank" rel="noopener">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-          </li>
-          <li class="project reveal">
-            <div class="project-media tile tile-pink" aria-hidden="true"><i class="fa-solid fa-route"></i></div>
-            <div class="project-body">
-              <h3>Shortest path planning (PRM)</h3>
-              <p>Implements Probabilistic Roadmaps (PRM), a path planning algorithm used in robotics.</p>
-              <ul class="tags"><li>Python</li><li>Robotics</li><li>PRM</li></ul>
-              <a class="project-link" href="https://github.com/cathyjenish/Shortest-path-planning" target="_blank" rel="noopener">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-          </li>
-          <li class="project reveal">
-            <div class="project-media tile tile-amber" aria-hidden="true"><i class="fa-solid fa-video"></i></div>
-            <div class="project-body">
-              <h3>Live multi-video streaming app</h3>
-              <p>A desktop GUI that streams several live video feeds at once without interruption.</p>
-              <ul class="tags"><li>Python</li><li>Tkinter</li><li>Video streaming</li></ul>
-              <a class="project-link" href="https://github.com/cathyjenish/video-streaming-gui" target="_blank" rel="noopener">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
-          </li>
-          <li class="project reveal">
-            <img class="project-media" src="projects/images/heart.jpg" width="736" height="490" loading="lazy" alt="Illustration of a heart with a heartbeat line">
-            <div class="project-body">
-              <h3>Heart disease prediction IoT device</h3>
-              <p>An IoT device that monitors moisture, temperature and heartbeat to predict heart disease, raising an alarm in severe cases.</p>
-              <ul class="tags"><li>IoT</li><li>Sensors</li><li>Machine learning</li></ul>
-              <!-- TODO: add a GitHub or demo link for this project -->
-            </div>
-          </li>
-          <li class="project reveal">
-            <img class="project-media" src="projects/images/imagination.png" width="902" height="498" loading="lazy" alt="Sample artwork from the Imagination to Reality text-to-image app">
-            <div class="project-body">
-              <h3>Imagination to Reality</h3>
-              <p>A Django app that turns text descriptions into AI-generated images, taking creative ideas to visual art.</p>
-              <ul class="tags"><li>Django</li><li>Generative AI</li><li>Python</li></ul>
-              <!-- TODO: add a GitHub or demo link for this project -->
             </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 06 Skills -->
+    <!-- Skills -->
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <p class="step-label"><span>06</span> What I work with</p>
-        <h2 id="skills-title" class="section-title">Skills</h2>
-        <div class="skill-grid">
-          <div class="skill-group reveal">
-            <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Languages</h3>
-            <ul class="tags"><li>Python</li><li>JavaScript</li><li>SQL</li><li>Dart</li><li>C</li><li>C++</li><li>HTML</li><li>CSS</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Frameworks</h3>
-            <ul class="tags"><li>Django</li><li>Flask</li><li>React</li><li>Node.js</li><li>Flutter</li><li>Streamlit</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Databases</h3>
-            <ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Firebase</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud and tools</h3>
-            <ul class="tags"><li>AWS EC2</li><li>Azure Blob Storage</li><li>Git</li><li>GitHub</li><li>Power BI</li><li>Linux</li><li>Jupyter</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3><i class="fa-solid fa-brain" aria-hidden="true"></i> Machine learning</h3>
-            <ul class="tags"><li>OpenCV</li><li>Keras</li><li>TensorFlow</li><li>YOLOv5</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3><i class="fa-solid fa-plug" aria-hidden="true"></i> Practices</h3>
-            <ul class="tags"><li>REST API design and integration</li><li>Payment gateway integration</li><li>Push notifications</li></ul>
-          </div>
+        <header class="section-head reveal">
+          <p class="eyebrow"><span>05</span> Skills</p>
+          <h2 class="h2" id="skills-title">The tools I <em class="serif">ship with</em></h2>
+        </header>
+        <div class="skills">
+          <div class="skill reveal"><h3><i class="fa-solid fa-code" aria-hidden="true"></i> Languages</h3><ul class="tags"><li>Python</li><li>JavaScript</li><li>SQL</li><li>Dart</li><li>C</li><li>C++</li><li>HTML</li><li>CSS</li></ul></div>
+          <div class="skill reveal"><h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Frameworks</h3><ul class="tags"><li>Django</li><li>Flask</li><li>React</li><li>Node.js</li><li>Flutter</li><li>Streamlit</li></ul></div>
+          <div class="skill reveal"><h3><i class="fa-solid fa-database" aria-hidden="true"></i> Databases</h3><ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Firebase</li></ul></div>
+          <div class="skill reveal"><h3><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud and tools</h3><ul class="tags"><li>AWS EC2</li><li>Azure Blob Storage</li><li>Git</li><li>GitHub</li><li>Power BI</li><li>Linux</li><li>Jupyter</li></ul></div>
+          <div class="skill reveal"><h3><i class="fa-solid fa-brain" aria-hidden="true"></i> Machine learning</h3><ul class="tags"><li>OpenCV</li><li>Keras</li><li>TensorFlow</li><li>YOLOv5</li></ul></div>
+          <div class="skill reveal"><h3><i class="fa-solid fa-plug" aria-hidden="true"></i> Practices</h3><ul class="tags"><li>REST API design</li><li>Payment gateways</li><li>Push notifications</li><li>Admin panels</li></ul></div>
         </div>
       </div>
     </section>
 
-    <!-- 07 Contact -->
-    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div class="reveal">
-          <p class="step-label"><span>07</span> Contact</p>
-          <h2 id="contact-title" class="section-title">Let's build something together</h2>
-          <p>I'm open to software developer roles working with Python, Django, React or Flutter. Send me a message and I'll get back to you.</p>
-          <ul class="contact-list">
-            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:cathyjenish02@gmail.com">cathyjenish02@gmail.com</a></li>
-            <li><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> <a href="https://www.linkedin.com/in/catherine-jenishtha-j-61820b222/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><i class="fa-brands fa-github" aria-hidden="true"></i> <a href="https://github.com/cathyjenish" target="_blank" rel="noopener">github.com/cathyjenish</a></li>
-            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Chennai, Tamil Nadu, India</li>
-          </ul>
+    <!-- Contact -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <div class="cta-copy">
+            <p class="eyebrow"><span>06</span> Contact</p>
+            <h2 class="h2 cta-title" id="contact-title">Let's build something <em class="serif grad">people use.</em></h2>
+            <p>I'm open to software developer roles with Python, Django, React or Flutter. Send a message and I'll get back to you.</p>
+            <a class="email-link" href="mailto:cathyjenish02@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> cathyjenish02@gmail.com</a>
+            <ul class="socials" aria-label="Profiles">
+              <li><a href="https://www.linkedin.com/in/catherine-jenishtha-j-61820b222/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a></li>
+              <li><a href="https://github.com/cathyjenish" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a></li>
+              <li><a href="https://www.instagram.com/_cathy.sketches_/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Sketches</a></li>
+            </ul>
+          </div>
+          <form class="contact-form" action="https://formspree.io/f/myzyqyzd" method="POST" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                <p class="field-error" id="name-error">Please enter your name.</p>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+                <p class="field-error" id="email-error">Please enter a valid email address.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" required aria-describedby="subject-error">
+              <p class="field-error" id="subject-error">Please add a subject.</p>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+              <p class="field-error" id="message-error">Please write a message.</p>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <form class="contact-form card reveal" action="https://formspree.io/f/myzyqyzd" method="POST" novalidate>
-          <div class="form-row">
-            <div class="field">
-              <label for="name">Full name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
-              <p class="field-error" id="name-error">Please enter your name.</p>
-            </div>
-            <div class="field">
-              <label for="email">Email address</label>
-              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
-              <p class="field-error" id="email-error">Please enter a valid email address.</p>
-            </div>
-          </div>
-          <div class="field">
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" name="subject" required aria-describedby="subject-error">
-            <p class="field-error" id="subject-error">Please add a subject.</p>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
-            <p class="field-error" id="message-error">Please write a message.</p>
-          </div>
-          <button type="submit" class="btn btn-primary">Send message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Catherine Jenishtha J</p>
-      <a href="#top" class="back-to-top">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+      <a href="#top" class="link-arrow">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>
