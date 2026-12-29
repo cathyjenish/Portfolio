@@ -555,3 +555,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 900px) {
   .orbit { --r: 130px; }
 }
+
+/* Below 1440px the current step's label stays hidden unless the dot is hovered or focused */
+@media (max-width: 1439px) {
+  .rail a.active .rail-label { opacity: 0; transform: translate(6px, -50%); }
+  .rail a.active:hover .rail-label, .rail a.active:focus-visible .rail-label { opacity: 1; transform: translate(0, -50%); }
+}
+@media (min-width: 1440px) {
+  .rail a.active .rail-label { transform: translate(0, -50%); }
+}
