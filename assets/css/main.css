@@ -518,3 +518,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .browser, .showcase-flip .browser { transform: none; }
   .js .reveal[data-reveal] { transform: none; }
 }
+
+/* GitHub profile picture as the logo */
+.brand-avatar {
+  display: block; width: 40px; height: 40px; padding: 0; border-radius: 50%; object-fit: cover;
+  background: #fff; box-shadow: 0 0 0 2px #f90971, 0 0 0 4px rgba(180, 107, 255, 0.45);
+  transition: transform 0.3s ease;
+}
+.brand:hover .brand-avatar { transform: rotate(-8deg) scale(1.06); }
