@@ -1,47 +1,386 @@
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>My_portfolio</title>
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catherine Jenishtha J | Software Developer (Python, Django, React, Flutter)</title>
+  <meta name="description" content="Catherine Jenishtha J is a Chennai-based software developer building web and mobile apps with Python, Django, React and Flutter. See her experience, projects and skills.">
+  <meta name="author" content="Catherine Jenishtha J">
+  <meta name="theme-color" content="#2a0040">
+  <link rel="canonical" href="https://cathyjenish.github.io/Portfolio/">
 
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Catherine Jenishtha J">
+  <meta property="og:title" content="Catherine Jenishtha J | Software Developer">
+  <meta property="og:description" content="Full-stack and mobile developer working with Python, Django, React and Flutter in Chennai, India.">
+  <meta property="og:url" content="https://cathyjenish.github.io/Portfolio/">
+  <meta property="og:image" content="https://cathyjenish.github.io/Portfolio/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Catherine Jenishtha J, Software Developer: Python, Django, React, Flutter">
+  <meta property="profile:first_name" content="Catherine">
+  <meta property="profile:last_name" content="Jenishtha J">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Catherine Jenishtha J | Software Developer">
+  <meta name="twitter:description" content="Full-stack and mobile developer working with Python, Django, React and Flutter in Chennai, India.">
+  <meta name="twitter:image" content="https://cathyjenish.github.io/Portfolio/assets/img/og-image.png">
 
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/main.css">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Catherine Jenishtha J",
+    "jobTitle": "Software Developer",
+    "url": "https://cathyjenish.github.io/Portfolio/",
+    "image": "https://cathyjenish.github.io/Portfolio/girl2.png",
+    "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" },
+    "worksFor": { "@type": "Organization", "name": "Amorio Technologies Pvt. Ltd." },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "S A Engineering College" },
+    "knowsAbout": ["Python", "Django", "React", "Flutter", "REST APIs", "PostgreSQL", "Firebase", "OpenCV"],
+    "sameAs": [
+      "https://www.linkedin.com/in/catherine-jenishtha-j-61820b222/",
+      "https://github.com/cathyjenish"
+    ]
+  }
+  </script>
 </head>
 <body>
-<!-- partial:index.partial.html -->
-<canvas></canvas>  
-<p><h2> Catherine jenishtha J</h2>
-    <br>
-<h3> I am a graduate Computer science engineer</h3></p>
-<img class ="girl-img" id="girl" src="girl2.png">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<nav class="taskbar" id="taskbar">
-  <a href="Home/index.html" class="nav-button">
-    <i class="fas fa-home"></i>Home
-</a>
-<a href="About/index.html" class="nav-button">
-    <i class="fas fa-info-circle"></i>About
-</a>
-<a href="skills/index.html" class="nav-button">
-    <i class="fas fa-tools"></i>skills
-</a>
-<a href="projects/index.html" class="nav-button">
-  <i class="fas fa-briefcase"></i>Projects
-</a>
-<a href="Expirence/index.html" class="nav-button">
-  <i class="fas fa-suitcase"></i>Work-experience
-</a>
-<a href="Contact/index.html" class="nav-button">
-    <i class="fas fa-envelope"></i>Contact
-</a>
-</nav>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main">
+      <a href="#top" class="brand" aria-label="Catherine Jenishtha J, back to top">
+        <span class="brand-mark" aria-hidden="true">CJ</span>
+        <span class="brand-name">Catherine Jenishtha J</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Open menu</span>
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-<!-- glowing image base64 -->
-<img class="asset-img" id="light-img" src="light-img.png">
-<!-- partial -->
-  <script src="use.js"></script>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-sparkles" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Chennai, India</p>
+          <h1 id="hero-title">Hi, I'm <span class="gradient-text">Catherine Jenishtha J</span></h1>
+          <p class="hero-role">Software Developer · Python, Django, React, Flutter</p>
+          <p class="hero-summary">I build web and mobile applications end to end, from REST APIs and databases to React dashboards and Flutter apps. I've delivered an e-commerce admin portal, a hospital management system and a Flutter app with payments and push notifications.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">See my work</a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          </div>
+          <ul class="hero-social" aria-label="Profiles">
+            <li><a href="https://www.linkedin.com/in/catherine-jenishtha-j-61820b222/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+            <li><a href="https://github.com/cathyjenish" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.instagram.com/_cathy.sketches_/" target="_blank" rel="noopener" aria-label="Instagram (sketches)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <img src="girl2.png" width="500" height="500" alt="Illustration of a developer in a yellow hoodie working on a laptop">
+        </div>
+      </div>
+      <ul class="container stats" aria-label="Highlights">
+        <li><strong>90%</strong><span>less video buffering in a drone streaming app</span></li>
+        <li><strong>Web + mobile</strong><span>Django, React and Flutter apps shipped for clients</span></li>
+        <li><strong>8.4</strong><span>CGPA, B.E. Computer Science</span></li>
+      </ul>
+    </section>
 
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <img class="about-art reveal" src="skills/girl.png" width="459" height="544" loading="lazy" alt="Illustration of a woman thinking, chin resting on her hand">
+        <div class="reveal">
+          <p class="section-kicker">About me</p>
+          <h2 id="about-title" class="section-title">A developer who owns features from API to app screen</h2>
+          <p>I'm a Computer Science and Engineering graduate from S A Engineering College (Anna University), now working as a software developer at Amorio Technologies in Chennai. I build full-stack web apps with Django and React, and mobile apps with Flutter, including payment gateway and Firebase push notification integrations.</p>
+          <p>My first role was at Mspace Drone Technology, where I wrote path planning algorithms for drone routing in Python and rebuilt a video streaming tool over a mesh network, cutting buffering by 90%. That work gave me a solid grounding in Python, image processing and machine learning with OpenCV, Keras and YOLOv5.</p>
+          <p>I like being close to the people I build for: I handle client communication on my projects and turn their feedback into fixes and features. Outside code, I sketch and do graphic design.</p>
+          <ul class="quick-facts">
+            <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Software Developer, Amorio Technologies</li>
+            <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> B.E. CSE, 2024 · CGPA 8.4</li>
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Chennai, India</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section-alt" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <p class="section-kicker">Where I've worked</p>
+        <h2 id="experience-title" class="section-title">Experience</h2>
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <article class="card">
+              <header class="card-head">
+                <div>
+                  <h3>Junior Software Developer</h3>
+                  <p class="org">Amorio Technologies Pvt. Ltd. · Chennai</p>
+                </div>
+                <p class="date"><time datetime="2025-10">Oct 2025</time> to Present</p>
+              </header>
+              <ul class="bullets">
+                <li>Built a full-stack e-commerce admin portal with React and Django covering product management, gallery handling and supplier onboarding, connected through RESTful APIs.</li>
+                <li>Developed a hospital management system with a Django backend, a React web app and a Flutter mobile app for patient records, appointment scheduling and doctor management.</li>
+                <li>Built Flutter mobile app screens and their backend integration, including a payment gateway and Firebase push notifications.</li>
+                <li>Handled client communication end to end, turning feedback into fixes and features delivered on schedule.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>Python</li><li>Django</li><li>React</li><li>Flutter</li><li>REST APIs</li><li>Firebase</li>
+              </ul>
+            </article>
+          </li>
+          <li class="timeline-item reveal">
+            <article class="card">
+              <header class="card-head">
+                <div>
+                  <h3>Project Assistant, Software Developer</h3>
+                  <p class="org">Mspace Drone Technology Pvt. Ltd. · Chennai · <a href="https://www.mspacedronetech.com/" target="_blank" rel="noopener">mspacedronetech.com</a></p>
+                </div>
+                <p class="date"><time datetime="2023-09">Sep 2023</time> to <time datetime="2024-07">Jul 2024</time></p>
+              </header>
+              <ul class="bullets">
+                <li>Developed shortest-path planning algorithms in Python using Dijkstra's method for drone routing.</li>
+                <li>Built a Tkinter app for video streaming over a mesh network, reducing buffering by 90% and fixing crash issues.</li>
+                <li>Designed and implemented image processing techniques to automate and extend drone operations.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>Python</li><li>Tkinter</li><li>OpenCV</li><li>YOLOv5</li><li>Keras</li><li>Image processing</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <p class="section-kicker">Things I've built</p>
+        <h2 id="projects-title" class="section-title">Projects</h2>
+        <ul class="project-grid">
+          <li class="project reveal">
+            <div class="project-media tile tile-teal" aria-hidden="true"><i class="fa-solid fa-user-check"></i></div>
+            <div class="project-body">
+              <h3>Face recognition IoT attendance system</h3>
+              <p>Automated check-in and check-out using an ESP32-CAM, a speaker and a trained facial recognition model.</p>
+              <ul class="tags"><li>ESP32-CAM</li><li>Python</li><li>Face recognition</li><li>IoT</li></ul>
+              <!-- TODO: add a GitHub or demo link for this project -->
+            </div>
+          </li>
+          <li class="project reveal">
+            <div class="project-media tile tile-purple" aria-hidden="true"><i class="fa-solid fa-draw-polygon"></i></div>
+            <div class="project-body">
+              <h3>Path planning with polygon obstacle avoidance</h3>
+              <p>A Python algorithm that routes autonomous systems safely around polygonal obstacles.</p>
+              <ul class="tags"><li>Python</li><li>Algorithms</li><li>Robotics</li></ul>
+              <!-- TODO: add the GitHub link for this project -->
+            </div>
+          </li>
+          <li class="project reveal">
+            <div class="project-media tile tile-blue" aria-hidden="true"><i class="fa-brands fa-microsoft"></i></div>
+            <div class="project-body">
+              <h3>Static website on Azure Blob Storage</h3>
+              <p>Hosted and deployed a static website on Azure Blob Storage.</p>
+              <ul class="tags"><li>Azure</li><li>Blob Storage</li><li>HTML/CSS</li></ul>
+              <!-- TODO: add the live site link -->
+            </div>
+          </li>
+          <li class="project reveal">
+            <img class="project-media" src="projects/images/Network-prediction.jpeg" width="960" height="549" loading="lazy" alt="Abstract network graph of connected nodes">
+            <div class="project-body">
+              <h3>Network traffic prediction</h3>
+              <p>Forecasts future network traffic from historical patterns with machine learning, to plan capacity and spot anomalies.</p>
+              <ul class="tags"><li>Python</li><li>Machine learning</li><li>Forecasting</li></ul>
+              <a class="project-link" href="https://github.com/cathyjenish/Network-traffic-prediction" target="_blank" rel="noopener">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </li>
+          <li class="project reveal">
+            <div class="project-media tile tile-pink" aria-hidden="true"><i class="fa-solid fa-route"></i></div>
+            <div class="project-body">
+              <h3>Shortest path planning (PRM)</h3>
+              <p>Implements Probabilistic Roadmaps (PRM), a path planning algorithm used in robotics.</p>
+              <ul class="tags"><li>Python</li><li>Robotics</li><li>PRM</li></ul>
+              <a class="project-link" href="https://github.com/cathyjenish/Shortest-path-planning" target="_blank" rel="noopener">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </li>
+          <li class="project reveal">
+            <div class="project-media tile tile-amber" aria-hidden="true"><i class="fa-solid fa-video"></i></div>
+            <div class="project-body">
+              <h3>Live multi-video streaming app</h3>
+              <p>A desktop GUI that streams several live video feeds at once without interruption.</p>
+              <ul class="tags"><li>Python</li><li>Tkinter</li><li>Video streaming</li></ul>
+              <a class="project-link" href="https://github.com/cathyjenish/video-streaming-gui" target="_blank" rel="noopener">View on GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </li>
+          <li class="project reveal">
+            <img class="project-media" src="projects/images/heart.jpg" width="736" height="490" loading="lazy" alt="Illustration of a heart with a heartbeat line">
+            <div class="project-body">
+              <h3>Heart disease prediction IoT device</h3>
+              <p>An IoT device that monitors moisture, temperature and heartbeat to predict heart disease, raising an alarm in severe cases.</p>
+              <ul class="tags"><li>IoT</li><li>Sensors</li><li>Machine learning</li></ul>
+              <!-- TODO: add a GitHub or demo link for this project -->
+            </div>
+          </li>
+          <li class="project reveal">
+            <img class="project-media" src="projects/images/imagination.png" width="902" height="498" loading="lazy" alt="Sample artwork from the Imagination to Reality text-to-image app">
+            <div class="project-body">
+              <h3>Imagination to Reality</h3>
+              <p>A Django app that turns text descriptions into AI-generated images, taking creative ideas to visual art.</p>
+              <ul class="tags"><li>Django</li><li>Generative AI</li><li>Python</li></ul>
+              <!-- TODO: add a GitHub or demo link for this project -->
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <p class="section-kicker">What I work with</p>
+        <h2 id="skills-title" class="section-title">Skills</h2>
+        <div class="skill-grid">
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Languages</h3>
+            <ul class="tags"><li>Python</li><li>JavaScript</li><li>SQL</li><li>Dart</li><li>C</li><li>C++</li><li>HTML</li><li>CSS</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Frameworks</h3>
+            <ul class="tags"><li>Django</li><li>Flask</li><li>React</li><li>Node.js</li><li>Flutter</li><li>Streamlit</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Databases</h3>
+            <ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Firebase</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud and tools</h3>
+            <ul class="tags"><li>AWS EC2</li><li>Azure Blob Storage</li><li>Git</li><li>GitHub</li><li>Power BI</li><li>Linux</li><li>Jupyter</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-brain" aria-hidden="true"></i> Machine learning</h3>
+            <ul class="tags"><li>OpenCV</li><li>Keras</li><li>TensorFlow</li><li>YOLOv5</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3><i class="fa-solid fa-plug" aria-hidden="true"></i> Practices</h3>
+            <ul class="tags"><li>REST API design and integration</li><li>Payment gateway integration</li><li>Push notifications</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education and certifications -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container edu-grid">
+        <div class="reveal">
+          <p class="section-kicker">Education</p>
+          <h2 id="education-title" class="section-title">Degree</h2>
+          <article class="card">
+            <header class="card-head">
+              <div>
+                <h3>B.E. Computer Science and Engineering</h3>
+                <p class="org">S A Engineering College (Anna University) · Chennai</p>
+              </div>
+              <p class="date"><time datetime="2020">2020</time> to <time datetime="2024">2024</time></p>
+            </header>
+            <p>CGPA 8.4 / 10</p>
+          </article>
+        </div>
+        <div class="reveal">
+          <p class="section-kicker">Learning</p>
+          <h2 class="section-title">Certifications and training</h2>
+          <ul class="cert-list">
+            <li class="card">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+              <div><h3>Python Developer Internship (Best Performer)</h3><p>Elevate Labs · Sep 2025</p></div>
+            </li>
+            <li class="card">
+              <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+              <div><h3>Cloud Computing Fundamentals (AWS, Azure, IBM Cloud)</h3><p>IBM SkillsBuild · Jul 2025</p></div>
+            </li>
+            <li class="card">
+              <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+              <div><h3>Full Stack Development using MEAN</h3><p>MongoDB, Express.js, Angular, Node.js · Oct 2022</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <p class="section-kicker">Contact</p>
+          <h2 id="contact-title" class="section-title">Let's build something together</h2>
+          <p>I'm open to software developer roles working with Python, Django, React or Flutter. Send me a message and I'll get back to you.</p>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:cathyjenish02@gmail.com">cathyjenish02@gmail.com</a></li>
+            <li><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> <a href="https://www.linkedin.com/in/catherine-jenishtha-j-61820b222/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><i class="fa-brands fa-github" aria-hidden="true"></i> <a href="https://github.com/cathyjenish" target="_blank" rel="noopener">github.com/cathyjenish</a></li>
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Chennai, Tamil Nadu, India</li>
+          </ul>
+        </div>
+        <form class="contact-form card reveal" action="https://formspree.io/f/myzyqyzd" method="POST" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+              <p class="field-error" id="name-error">Please enter your name.</p>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+              <p class="field-error" id="email-error">Please enter a valid email address.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required aria-describedby="subject-error">
+            <p class="field-error" id="subject-error">Please add a subject.</p>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+            <p class="field-error" id="message-error">Please write a message.</p>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Catherine Jenishtha J</p>
+      <a href="#top" class="back-to-top">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
