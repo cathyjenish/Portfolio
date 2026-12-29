@@ -526,3 +526,32 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: transform 0.3s ease;
 }
 .brand:hover .brand-avatar { transform: rotate(-8deg) scale(1.06); }
+
+/* Step rail fix: keep it to a slim column of dots so it never covers content.
+   Labels appear as a pill on hover/focus, and for the current step only on wide screens. */
+.rail { right: 0.9rem; }
+.rail .rail-num { display: none; }
+.rail a { padding: 0.3rem 0; width: 16px; height: 22px; justify-content: center; }
+.rail a::after { right: 0; }
+.rail ol::before, .rail ol::after { right: 7px; }
+.rail .rail-label {
+  position: absolute; right: 26px; top: 50%; transform: translate(6px, -50%);
+  white-space: nowrap; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem;
+  background: rgba(26, 0, 38, 0.92); border: 1px solid var(--border); color: #fff;
+  opacity: 0; pointer-events: none;
+}
+.rail:hover .rail-label { opacity: 0; transform: translate(6px, -50%); }
+.rail a:hover .rail-label, .rail a:focus-visible .rail-label { opacity: 1; transform: translate(0, -50%); }
+@media (min-width: 1440px) {
+  .rail a.active .rail-label { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* Keep the icon orbit a true circle around the illustration on every screen size */
+.orbit {
+  --r: 200px;
+  inset: auto; left: 50%; top: 50%; width: calc(var(--r) * 2); aspect-ratio: 1; translate: -50% -50%;
+}
+.orbit-chip { --r: inherit; }
+@media (max-width: 900px) {
+  .orbit { --r: 130px; }
+}
