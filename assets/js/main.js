@@ -22,6 +22,13 @@
     if (root.classList.contains("go")) return;
     root.classList.add("go");
     runCounters();
+    /* the guide says hello once the titles have cleared */
+    setTimeout(function () {
+      if (!guide) return;
+      guide.classList.add("talk");
+      clearTimeout(talkTimer);
+      talkTimer = setTimeout(function () { guide.classList.remove("talk"); }, 5000);
+    }, 1800);
   }
 
   if (opening && !reduce && !seen && !root.classList.contains("no-anim")) {
