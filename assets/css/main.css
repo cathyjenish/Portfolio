@@ -503,7 +503,7 @@ body::before {
   .bar i { width: 7px; height: 7px; }
   .bar .url { font-size: .6rem; margin-left: 6px; padding: 2px 8px; }
   .reel-chip { font-size: .72rem; padding: 7px 11px; border-radius: 10px; }
-  .reel-chip.c1 { top: -14%; right: -4%; }
+  .reel-chip.c1 { top: 4%; right: -6%; }
   .reel-chip.c2 { left: -4%; bottom: 4%; }
   .reel-chip.c3 { left: 24%; bottom: -20%; }
   .holo-orbit li { font-size: .62rem; padding: 6px 10px; }
