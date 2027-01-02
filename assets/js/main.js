@@ -258,11 +258,17 @@
       /* Showreel: devices swing from tilted to flat, labels light up */
       if (rig && !reduce && !root.classList.contains("no-anim")) {
         var r = reel.getBoundingClientRect();
-        var span = Math.max(1, r.height - vh);
-        var rp = clamp(-r.top / span, 0, 1);
-        var t = 1 - ease(clamp(rp / 0.5, 0, 1));
+        var rp, t;
+        if (small.matches) {
+          /* phones: no pinning, the rig settles as the section comes up the screen */
+          rp = clamp((vh * 0.95 - r.top) / (vh * 0.7), 0, 1);
+          t = 1 - ease(rp);
+        } else {
+          rp = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+          t = 1 - ease(clamp(rp / 0.5, 0, 1));
+        }
         rig.style.setProperty("--t", t.toFixed(4));
-        chips.forEach(function (c, k) { c.classList.toggle("on", rp > 0.32 + k * 0.14); });
+        chips.forEach(function (c, k) { c.classList.toggle("on", small.matches ? rp > 0.7 + k * 0.1 : rp > 0.32 + k * 0.14); });
       }
 
       /* Journey line fills as you read */

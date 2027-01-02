@@ -493,8 +493,8 @@ body::before {
   .stats strong { font-size: 1.7rem; }
   .stats span { font-size: .76rem; }
   .actions .btn { flex: 1 1 auto; }
-  .reel { height: 160vh; }
-  .reel-sticky { justify-content: flex-start; padding-top: calc(var(--header) + 7vh); gap: 6vh; }
+  .reel { height: auto; padding: 70px 0 110px; }
+  .reel-sticky { position: relative; height: auto; padding: 0; gap: 44px; overflow: visible; }
   .reel-stage { width: calc(100% - 36px); }
   .reel-rig { width: 86%; }
   .device-phone { width: 30%; right: -12%; border-width: 4px; border-radius: 18px; }
